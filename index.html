@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#00aa8a">
 <meta name="google-site-verification" content="eY1cEoZrEf7RwL-YE8aTl2WxCbC6oDFbQ9OnPB5NeJI" />
 <title>KR Creaation — Knitwear Manufacturer, Tirupur | LOXDON</title>
@@ -12,7 +12,7 @@
 <style>
   :root{--teal:#00aa8a; --teal-d:#008a70; --black:#111; --grey:#666; --line:#e6e6e6; --soft:#f6f4ef; --gold:#d9b779;}
   *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%; scroll-padding-top:110px;}
   body{font-family:'Poppins',sans-serif; color:var(--black); background:#fff; overflow-x:hidden; -webkit-font-smoothing:antialiased;}
   a{color:inherit; text-decoration:none;}
   img{max-width:100%; display:block;}
@@ -24,7 +24,7 @@
   .topbar .links{display:flex; gap:0; flex-wrap:wrap;}
   .topbar .links a{padding:0 12px; border-left:1px solid #fff;}
   .topbar .links a:first-child{padding-left:0; border-left:0;}
-  .pill{background:#fff; color:#000; border-radius:4px; padding:3px 10px; font-size:11px; text-transform:none;}
+  .pill{background:#fff; color:#000; border-radius:4px; padding:3px 10px; font-size:11px; text-transform:none; white-space:nowrap;}
 
   /* header */
   header{position:sticky; top:0; z-index:50; background:#fff; border-bottom:1px solid var(--line);}
@@ -37,17 +37,18 @@
   .tools{display:flex; align-items:center; gap:18px;}
   .search{display:flex; align-items:center; gap:8px; border-bottom:1px solid #999; padding:4px 2px; width:190px;}
   .search input{border:0; outline:0; font:inherit; font-size:13px; width:100%; background:transparent;}
-  .ico{width:22px; height:22px; stroke:#222; fill:none; stroke-width:1.7;}
+  .ico{width:22px; height:22px; stroke:#222; fill:none; stroke-width:1.7; flex:0 0 auto;}
   .badge-est{border:1px solid #c9a46a; color:#8a5a2b; font-size:10px; font-weight:600; letter-spacing:.06em; text-align:center; padding:6px 10px; line-height:1.3; text-transform:uppercase;}
 
   /* banner */
   .banner{position:relative; height:clamp(260px,42vw,520px); overflow:hidden; background:#123;}
-  .slide{position:absolute; inset:0; opacity:0; transition:opacity .8s; display:flex; align-items:center;}
-  .slide.on{opacity:1;}
+  .slide{position:absolute; inset:0; opacity:0; transition:opacity .8s; display:flex; align-items:center; pointer-events:none;}
+  .slide.on{opacity:1; pointer-events:auto;}
   .slide .bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
   .slide::before{content:''; position:absolute; inset:0; background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.1) 70%); z-index:1;}
   .slide.alt{background:linear-gradient(120deg,#00695a,#0b2f3a);}
   .slide.alt::before{display:none;}
+  .slide .wrap{width:100%;}
   .slide .txt{position:relative; z-index:2; color:#fff; max-width:640px;}
   .slide small{font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold);}
   .slide h1{font-size:clamp(28px,5vw,58px); font-weight:600; line-height:1.1; margin:12px 0 18px;}
@@ -122,7 +123,7 @@
   .arr.l{left:-12px;} .arr.r{right:-12px;}
   .empty{display:none; padding:40px; text-align:center; color:var(--grey);}
 
-  /* brand-style strip: range */
+  /* product range */
   .brandrow{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
   .brandbox{height:120px; background:#e9eef0; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#333; text-align:center; padding:8px; transition:.25s;}
   .brandbox:nth-child(2){background:#f1e6e6;} .brandbox:nth-child(3){background:#e6ecf1;}
@@ -131,8 +132,8 @@
   .chip{font-size:13.5px; padding:9px 18px; border:1px solid var(--line); border-radius:30px; background:#fff;}
   .chip:hover{background:var(--black); color:#fff;}
 
-  /* video-style banner */
-  .feature-banner{position:relative; height:clamp(260px,40vw,480px); overflow:hidden; background:#0b2f3a; color:#fff; display:flex; align-items:center;}
+  /* feature banner */
+  .feature-banner{position:relative; height:clamp(240px,40vw,480px); overflow:hidden; background:#0b2f3a; color:#fff; display:flex; align-items:center;}
   .feature-banner img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.55;}
   .feature-banner .wrap{position:relative; z-index:2; text-align:right;}
   .feature-banner h2{font-size:clamp(30px,6vw,72px); font-weight:300; line-height:1.05;}
@@ -148,7 +149,7 @@
   .fcard p{font-size:14px; color:var(--grey); line-height:1.6;}
   .stats{background:#000; color:#fff;}
   .stats .cols4{text-align:center;}
-  .stat b{display:block; font-size:clamp(28px,4vw,44px); font-weight:600; color:var(--gold);}
+  .stat b{display:block; font-size:clamp(26px,4vw,44px); font-weight:600; color:var(--gold);}
   .stat span{font-size:13px; letter-spacing:.06em; text-transform:uppercase; opacity:.85;}
   .about{display:grid; grid-template-columns:1.2fr 1fr; gap:48px; align-items:start;}
   .about p{font-size:15px; line-height:1.8; color:#444; margin-bottom:14px;}
@@ -180,30 +181,88 @@
   .rv{opacity:0; transform:translateY(28px); transition:opacity .8s, transform .8s;}
   .rv.on{opacity:1; transform:none;}
 
+  /* ========== TABLET & MOBILE ========== */
   @media (max-width:900px){
+    html{scroll-padding-top:130px;}
     .wrap{padding:0 16px;}
+    .topbar{font-size:10.5px;}
+    .topbar .wrap{padding-top:7px; padding-bottom:7px;}
     .topbar .links a:nth-child(n+3){display:none;}
-    .nav{flex-wrap:wrap; padding:10px 16px; gap:8px;}
-    .menu{order:3; width:100%; gap:22px; font-size:12px; overflow-x:auto; white-space:nowrap; scrollbar-width:none;}
+
+    /* header: row 1 logo, row 2 swipe menu, row 3 search */
+    .nav{flex-wrap:wrap; justify-content:center; padding:10px 16px; gap:6px;}
+    .logo{font-size:24px; width:100%; text-align:center;}
+    .menu{order:2; width:100%; gap:22px; font-size:12px; overflow-x:auto; white-space:nowrap; scrollbar-width:none; justify-content:flex-start; -webkit-overflow-scrolling:touch;}
     .menu::-webkit-scrollbar{display:none;}
-    .search,.badge-est{display:none;}
-    .logo{font-size:24px;}
-    .tiles{justify-content:flex-start; gap:16px;}
+    .menu a{padding:8px 0;}
+    .tools{order:3; width:100%; gap:0;}
+    .tools > a, .badge-est{display:none;}
+    .search{width:100%; border:1px solid #ccc; border-radius:30px; padding:8px 14px; background:#fafafa;}
+    .search input{font-size:16px;} /* 16px stops iOS zoom on focus */
+    .search .ico{width:18px; height:18px;}
+
+    /* hero */
+    .banner{height:auto; min-height:500px;}
+    .slide{padding:40px 0 56px; align-items:flex-end;}
+    .slide::before{background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,.2) 80%);}
+    .slide h1{font-size:clamp(26px,8vw,36px); margin:8px 0 12px;}
+    .slide p{font-size:14px; margin-bottom:18px;}
+    .slide .btn{display:block; width:100%; text-align:center; padding:13px 16px;}
+    .slide .btn + .btn, .slide .btn.ghost{margin:10px 0 0;}
+    .dots{bottom:18px;}
+
+    /* tiles */
+    .tiles{justify-content:flex-start; gap:16px; scroll-snap-type:x proximity; padding:24px 0 6px;}
+    .tile{scroll-snap-align:start;}
     .tile,.tile .box{width:112px;} .tile .box{height:112px;} .tile .box.black{font-size:15px;}
     .tile span.l{font-size:13px;}
+
     section{padding:40px 0;}
-    .edit{grid-template-columns:repeat(2,1fr); gap:16px;}
+    .edit{grid-template-columns:repeat(2,1fr); gap:14px 12px; padding-bottom:26px;}
     .ed-card .cap{padding:10px 12px; left:6px; min-width:80%;} .ed-card h3{font-size:15px;}
-    .looks{justify-content:flex-start;} .look{width:140px;} .look:nth-child(3){width:170px;}
+    .ed-card .cap p{display:none;}
+
+    .looks{justify-content:flex-start; scroll-snap-type:x proximity; padding:10px 4px 18px;}
+    .look{width:140px; scroll-snap-align:center;} .look:nth-child(3){width:170px;}
     .look:nth-child(1) img,.look:nth-child(5) img{height:170px;} .look:nth-child(2) img,.look:nth-child(4) img{height:220px;} .look:nth-child(3) img{height:280px;}
+
+    .pills{flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; scrollbar-width:none; padding-bottom:4px;}
+    .pills::-webkit-scrollbar{display:none;}
+    .pills button{flex:0 0 auto; padding:8px 20px;}
+    .track{-webkit-overflow-scrolling:touch;}
     .promo{flex-basis:170px; padding:16px;} .promo b{font-size:40px;}
     .p-card{flex-basis:170px;}
     .arr{display:none;}
-    .brandrow,.cols4,.about,.contact .grid{grid-template-columns:1fr;}
-    .cols4.stat-row{grid-template-columns:repeat(2,1fr);}
-    .about,.contact .grid{gap:28px;}
-    .slide .btn.ghost{margin:10px 0 0;}
+
+    .feature-banner{height:240px;}
     .feature-banner .wrap{text-align:left;}
+    .feature-banner p{font-size:11px; letter-spacing:.08em;}
+
+    .brandrow,.cols4,.about,.contact .grid{grid-template-columns:1fr;}
+    .cols4.stat-row{grid-template-columns:repeat(2,1fr); gap:22px 12px;}
+    .about,.contact .grid{gap:28px;}
+    .fcard{padding:22px 18px;}
+    .brandbox{height:84px; font-size:18px;}
+    .chip{font-size:12.5px; padding:8px 14px;}
+    .cbox{padding:18px;}
+    .cl{flex-direction:column; gap:2px;}
+    .contact .btn{display:block; text-align:center;}
+    footer .wrap{flex-direction:column; text-align:center;}
+    .chat{width:48px; height:48px; right:14px; bottom:14px;}
+  }
+
+  /* ========== SMALL PHONES ========== */
+  @media (max-width:480px){
+    .wrap{padding:0 14px;}
+    .logo{font-size:22px;}
+    .tile,.tile .box{width:96px;} .tile .box{height:96px;}
+    .tile span.l{font-size:12px;}
+    .look{width:130px;} .look:nth-child(3){width:150px;}
+    .promo{flex-basis:140px; padding:12px;} .promo b{font-size:34px;} .promo h4{font-size:18px;}
+    .p-card{flex-basis:150px; padding:8px;}
+    .sec-title{margin-bottom:22px;}
+    .about p{font-size:14px;}
+    .leader{padding:22px;}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important;} .rv{opacity:1; transform:none;}}
 </style>
@@ -221,7 +280,7 @@
     <a href="#about">About</a><a href="#loxdon">Loxdon</a><a href="#factory">Factory</a><a href="#range">Products</a><a href="#contact">Contact</a>
   </nav>
   <div class="tools">
-    <label class="search"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search LOXDON styles"></label>
+    <label class="search"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search LOXDON styles" aria-label="Search LOXDON styles"></label>
     <a href="tel:9080738876" aria-label="Call"><svg class="ico" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></a>
     <a href="mailto:krcreaation33@gmail.com" aria-label="Email"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
     <div class="badge-est">Est. 1999<br>Tirupur</div>
@@ -231,7 +290,7 @@
 <main id="top">
 <div class="banner">
   <div class="slide on">
-    <img class="bg" src="./background image.png" alt="Textile manufacturing background">
+    <img class="bg" src="./background-image.png" alt="Textile manufacturing background">
     <div class="wrap"><div class="txt">
       <small>Tirupur · Est. 1999</small>
       <h1>Knitted garments, <i>held together</i> by 25 years of trust.</h1>
@@ -253,19 +312,19 @@
 <div class="wrap">
   <div class="tiles">
     <a class="tile" href="#about"><div class="box black"><div>SINCE<br>1999</div></div><span class="l">Our Story</span></a>
-    <a class="tile" href="#just-in" data-cat="T-Shirts"><div class="box"><img src="./loxdon 3.png" alt="T-Shirts"></div><span class="l">T-Shirts</span></a>
-    <a class="tile" href="#just-in" data-cat="Henleys"><div class="box"><img src="./loxdon style 1.png" alt="Henleys"></div><span class="l">Henleys</span></a>
-    <a class="tile" href="#just-in" data-cat="Joggers"><div class="box"><img src="./loxdon pant 1.png" alt="Joggers"></div><span class="l">Joggers</span></a>
-    <a class="tile" href="#just-in" data-cat="Trousers"><div class="box"><img src="./loxdon pant 2.png" alt="Trousers"></div><span class="l">Trousers</span></a>
-    <a class="tile" href="#factory"><div class="box"><img src="./background image.png" alt="Factory"></div><span class="l">Our Factory</span></a>
+    <a class="tile" href="#just-in" data-cat="T-Shirts"><div class="box"><img src="./loxdon-3.png" alt="T-Shirts"></div><span class="l">T-Shirts</span></a>
+    <a class="tile" href="#just-in" data-cat="Henleys"><div class="box"><img src="./loxdon-style-1.png" alt="Henleys"></div><span class="l">Henleys</span></a>
+    <a class="tile" href="#just-in" data-cat="Joggers"><div class="box"><img src="./loxdon-pant-1.png" alt="Joggers"></div><span class="l">Joggers</span></a>
+    <a class="tile" href="#just-in" data-cat="Trousers"><div class="box"><img src="./loxdon-pant-2.png" alt="Trousers"></div><span class="l">Trousers</span></a>
+    <a class="tile" href="#factory"><div class="box"><img src="./background-image.png" alt="Factory"></div><span class="l">Our Factory</span></a>
   </div>
 </div>
 
 <section style="padding-top:34px;">
   <div class="wrap">
     <div class="edit rv">
-      <div class="ed-card"><img src="./loxdon style 2.png" alt="Signature Stripe Tee" loading="lazy"><div class="cap"><h3>Signature Stripe</h3><p>Ringer neck, LOXDON motif</p><a href="#contact">ENQUIRE NOW</a></div></div>
-      <div class="ed-card"><img src="./loxdon style 4.png" alt="Colourblock Pocket Tee" loading="lazy"><div class="cap"><h3>Colourblock Edit</h3><p>Sand &amp; navy utility tee</p><a href="#contact">ENQUIRE NOW</a></div></div>
+      <div class="ed-card"><img src="./loxdon-style-2.png" alt="Signature Stripe Tee" loading="lazy"><div class="cap"><h3>Signature Stripe</h3><p>Ringer neck, LOXDON motif</p><a href="#contact">ENQUIRE NOW</a></div></div>
+      <div class="ed-card"><img src="./loxdon-style-4.png" alt="Colourblock Pocket Tee" loading="lazy"><div class="cap"><h3>Colourblock Edit</h3><p>Sand &amp; navy utility tee</p><a href="#contact">ENQUIRE NOW</a></div></div>
     </div>
   </div>
 </section>
@@ -275,11 +334,11 @@
     <span class="eyebrow">Our in-house label</span>
     <h2 class="sec-title">LOXDON's Standout Looks</h2>
     <div class="looks">
-      <div class="look"><img src="./loxdon pant green.png" alt="Slim Utility Jogger" loading="lazy"><span>Utility Jogger</span></div>
-      <div class="look"><img src="./loxdon style 1.png" alt="Waffle Henley" loading="lazy"><span>Waffle Henley</span></div>
-      <div class="look"><img src="./loxdon 3.png" alt="Fractured Line Tee" loading="lazy"><span>Fractured Line Tee</span></div>
-      <div class="look"><img src="./loxdon pant 1.png" alt="Cargo Jogger" loading="lazy"><span>Cargo Jogger</span></div>
-      <div class="look"><img src="./loxdon pant 4.png" alt="Panel Jogger" loading="lazy"><span>Panel Jogger</span></div>
+      <div class="look"><img src="./loxdon-pant-green.png" alt="Slim Utility Jogger" loading="lazy"><span>Utility Jogger</span></div>
+      <div class="look"><img src="./loxdon-style-1.png" alt="Waffle Henley" loading="lazy"><span>Waffle Henley</span></div>
+      <div class="look"><img src="./loxdon-3.png" alt="Fractured Line Tee" loading="lazy"><span>Fractured Line Tee</span></div>
+      <div class="look"><img src="./loxdon-pant-1.png" alt="Cargo Jogger" loading="lazy"><span>Cargo Jogger</span></div>
+      <div class="look"><img src="./loxdon-pant-4.png" alt="Panel Jogger" loading="lazy"><span>Panel Jogger</span></div>
     </div>
   </div>
 </section>
@@ -294,14 +353,14 @@
       <button class="arr l" id="prev" aria-label="Previous">‹</button>
       <div class="track" id="track">
         <div class="promo"><h4>Just In</h4><b id="count">8</b><p>New styles just landed</p><a href="#contact">ENQUIRE ▸</a></div>
-        <div class="p-card" data-c="T-Shirts"><div class="im"><span class="tag">Just In</span><img src="./loxdon 3.png" alt="Fractured Line Tee" loading="lazy"></div><div class="b">LOXDON</div><div class="n">Fractured Line Tee</div></div>
-        <div class="p-card" data-c="T-Shirts"><div class="im"><span class="tag">Just In</span><img src="./loxdon style 2.png" alt="Signature Stripe Tee" loading="lazy"></div><div class="b">LOXDON</div><div class="n">Signature Stripe Tee</div></div>
-        <div class="p-card" data-c="Henleys"><div class="im"><span class="tag">Just In</span><img src="./loxdon style 1.png" alt="Waffle Henley" loading="lazy"></div><div class="b">LOXDON</div><div class="n">Waffle Henley</div></div>
-        <div class="p-card" data-c="T-Shirts"><div class="im"><span class="tag">Just In</span><img src="./loxdon style 4.png" alt="Colourblock Pocket Tee" loading="lazy"></div><div class="b">LOXDON</div><div class="n">Colourblock Pocket Tee</div></div>
-        <div class="p-card" data-c="Trousers"><div class="im"><span class="tag">Just In</span><img src="./loxdon pant 2.png" alt="Slim Utility Trouser" loading="lazy"></div><div class="b">LOXDON</div><div class="n">Slim Utility Trouser</div></div>
-        <div class="p-card" data-c="Joggers"><div class="im"><span class="tag">Just In</span><img src="./loxdon pant 1.png" alt="Twin-Pocket Cargo Jogger" loading="lazy"></div><div class="b">LOXDON</div><div class="n">Twin-Pocket Cargo Jogger</div></div>
-        <div class="p-card" data-c="Joggers"><div class="im"><span class="tag">Just In</span><img src="./loxdon pant green.png" alt="Slim Utility Jogger" loading="lazy"></div><div class="b">LOXDON</div><div class="n">Slim Utility Jogger</div></div>
-        <div class="p-card" data-c="Joggers"><div class="im"><span class="tag">Just In</span><img src="./loxdon pant 4.png" alt="Panel Jogger" loading="lazy"></div><div class="b">LOXDON</div><div class="n">Panel Jogger</div></div>
+        <div class="p-card" data-c="T-Shirts"><div class="im"><span class="tag">Just In</span><img src="./loxdon-3.png" alt="Fractured Line Tee" loading="lazy"></div><div class="b">LOXDON</div><div class="n">Fractured Line Tee</div></div>
+        <div class="p-card" data-c="T-Shirts"><div class="im"><span class="tag">Just In</span><img src="./loxdon-style-2.png" alt="Signature Stripe Tee" loading="lazy"></div><div class="b">LOXDON</div><div class="n">Signature Stripe Tee</div></div>
+        <div class="p-card" data-c="Henleys"><div class="im"><span class="tag">Just In</span><img src="./loxdon-style-1.png" alt="Waffle Henley" loading="lazy"></div><div class="b">LOXDON</div><div class="n">Waffle Henley</div></div>
+        <div class="p-card" data-c="T-Shirts"><div class="im"><span class="tag">Just In</span><img src="./loxdon-style-4.png" alt="Colourblock Pocket Tee" loading="lazy"></div><div class="b">LOXDON</div><div class="n">Colourblock Pocket Tee</div></div>
+        <div class="p-card" data-c="Trousers"><div class="im"><span class="tag">Just In</span><img src="./loxdon-pant-2.png" alt="Slim Utility Trouser" loading="lazy"></div><div class="b">LOXDON</div><div class="n">Slim Utility Trouser</div></div>
+        <div class="p-card" data-c="Joggers"><div class="im"><span class="tag">Just In</span><img src="./loxdon-pant-1.png" alt="Twin-Pocket Cargo Jogger" loading="lazy"></div><div class="b">LOXDON</div><div class="n">Twin-Pocket Cargo Jogger</div></div>
+        <div class="p-card" data-c="Joggers"><div class="im"><span class="tag">Just In</span><img src="./loxdon-pant-green.png" alt="Slim Utility Jogger" loading="lazy"></div><div class="b">LOXDON</div><div class="n">Slim Utility Jogger</div></div>
+        <div class="p-card" data-c="Joggers"><div class="im"><span class="tag">Just In</span><img src="./loxdon-pant-4.png" alt="Panel Jogger" loading="lazy"></div><div class="b">LOXDON</div><div class="n">Panel Jogger</div></div>
       </div>
       <button class="arr r" id="next" aria-label="Next">›</button>
       <div class="empty" id="empty">No styles match your search.</div>
@@ -310,7 +369,7 @@
 </section>
 
 <div class="feature-banner">
-  <img src="./background image.png" alt="">
+  <img src="./background-image.png" alt="">
   <div class="wrap rv"><h2>see how <b>it's made</b></h2><p>Cut · Sewn · Finished — all under one roof in Tirupur</p></div>
 </div>
 
@@ -424,7 +483,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const setCat=c=>{cat=c; document.querySelectorAll('#pills button').forEach(b=>b.classList.toggle('on',b.dataset.f===c)); apply();};
   document.querySelectorAll('#pills button').forEach(b=>b.addEventListener('click',()=>setCat(b.dataset.f)));
   document.querySelectorAll('.tile[data-cat]').forEach(t=>t.addEventListener('click',()=>setCat(t.dataset.cat)));
-  q.addEventListener('input',()=>{apply(); if(q.value) document.getElementById('just-in').scrollIntoView({behavior:'smooth'});});
+  let st; q.addEventListener('input',()=>{apply(); clearTimeout(st); if(q.value) st=setTimeout(()=>document.getElementById('just-in').scrollIntoView({behavior:'smooth'}),400);});
   document.getElementById('prev').onclick=()=>track.scrollBy({left:-480});
   document.getElementById('next').onclick=()=>track.scrollBy({left:480});
 });
