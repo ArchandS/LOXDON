@@ -181,57 +181,82 @@
   .rv{opacity:0; transform:translateY(28px); transition:opacity .8s, transform .8s;}
   .rv.on{opacity:1; transform:none;}
 
-  /* ========== TABLET & MOBILE ========== */
-  @media (max-width:900px){
-    html{scroll-padding-top:130px;}
-    .wrap{padding:0 16px;}
-    .topbar{font-size:10.5px;}
-    .topbar .wrap{padding-top:7px; padding-bottom:7px;}
-    .topbar .links a:nth-child(n+3){display:none;}
+  /* ========== NAV: HAMBURGER (hidden on desktop) ========== */
+  .burger,.mcall{display:none; width:44px; height:44px; align-items:center; justify-content:center; background:none; border:0; padding:0; cursor:pointer; -webkit-tap-highlight-color:transparent;}
+  .burger{flex-direction:column; gap:5px;}
+  .burger span{display:block; width:22px; height:2px; background:#222; border-radius:2px; transition:transform .25s, opacity .2s;}
+  header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  header.open .burger span:nth-child(2){opacity:0;}
+  header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
 
-    /* header: row 1 logo, row 2 swipe menu, row 3 search */
-    .nav{flex-wrap:wrap; justify-content:center; padding:10px 16px; gap:6px;}
-    .logo{font-size:24px; width:100%; text-align:center;}
-    .menu{order:2; width:100%; gap:22px; font-size:12px; overflow-x:auto; white-space:nowrap; scrollbar-width:none; justify-content:flex-start; -webkit-overflow-scrolling:touch;}
-    .menu::-webkit-scrollbar{display:none;}
-    .menu a{padding:8px 0;}
-    .tools{order:3; width:100%; gap:0;}
-    .tools > a, .badge-est{display:none;}
-    .search{width:100%; border:1px solid #ccc; border-radius:30px; padding:8px 14px; background:#fafafa;}
+  /* ========== TABLET & BELOW: compact header with drop-down menu ========== */
+  @media (max-width:1024px){
+    html{scroll-padding-top:72px;}
+    header.open{max-height:100vh; max-height:100dvh; overflow-y:auto;}
+    .nav{display:grid; grid-template-columns:44px 1fr 44px; grid-template-areas:"b l c" "m m m" "t t t"; align-items:center; gap:0; padding:6px 12px;}
+    .burger{display:flex; grid-area:b;}
+    .mcall{display:flex; grid-area:c;}
+    .logo{grid-area:l; text-align:center; font-size:24px;}
+    .menu{grid-area:m; display:none; flex-direction:column; gap:0; font-size:14px; margin-top:6px; border-top:1px solid var(--line);}
+    .menu a{padding:14px 4px; border-bottom:1px solid var(--line);}
+    .tools{grid-area:t; display:none; padding:14px 0 10px; gap:0;}
+    .tools > a,.badge-est{display:none;}
+    .search{width:100%; border:1px solid #ccc; border-radius:30px; padding:10px 16px; background:#fafafa;}
     .search input{font-size:16px;} /* 16px stops iOS zoom on focus */
     .search .ico{width:18px; height:18px;}
+    header.open .menu,header.open .tools{display:flex;}
+  }
 
-    /* hero */
-    .banner{height:auto; min-height:500px;}
-    .slide{padding:40px 0 56px; align-items:flex-end;}
-    .slide::before{background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,.2) 80%);}
-    .slide h1{font-size:clamp(26px,8vw,36px); margin:8px 0 12px;}
-    .slide p{font-size:14px; margin-bottom:18px;}
-    .slide .btn{display:block; width:100%; text-align:center; padding:13px 16px;}
-    .slide .btn + .btn, .slide .btn.ghost{margin:10px 0 0;}
-    .dots{bottom:18px;}
+  /* ========== MOBILE & SMALL TABLET ========== */
+  @media (max-width:900px){
+    :root{--gut:16px;}
+    .wrap{padding:0 var(--gut);}
 
-    /* tiles */
-    .tiles{justify-content:flex-start; gap:16px; scroll-snap-type:x proximity; padding:24px 0 6px;}
+    /* top strip: call + location only */
+    .topbar{font-size:11px;}
+    .topbar .wrap{padding-top:7px; padding-bottom:7px;}
+    .topbar .links a:not(.tb-call){display:none;}
+    .topbar .links a.tb-call{padding:0; border:0;}
+    .pill{font-size:11px; padding:3px 9px;}
+
+    /* hero: slides stack in one grid cell so the banner grows with its text */
+    .banner{display:grid; height:auto;}
+    .slide{position:relative; inset:auto; grid-area:1/1; min-height:480px; padding:48px 0 54px; align-items:flex-end;}
+    .slide::before{background:linear-gradient(0deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.62) 55%,rgba(0,0,0,.35) 100%);}
+    .slide small{display:block; font-size:11px; letter-spacing:.16em; color:#f1d9a6;}
+    .slide h1{font-size:clamp(26px,8vw,38px); line-height:1.15; margin:8px 0 12px; text-shadow:0 2px 12px rgba(0,0,0,.35);}
+    .slide p{font-size:14.5px; margin-bottom:18px; max-width:none;}
+    .slide .btn{display:block; width:100%; text-align:center; padding:14px 16px;}
+    .slide .btn + .btn,.slide .btn.ghost{margin:10px 0 0;}
+    .dots{bottom:16px; gap:10px;}
+    .dots span{width:10px; height:10px;}
+
+    /* shortcut tiles: swipe row that bleeds to screen edge */
+    .tiles{justify-content:flex-start; gap:14px; scroll-snap-type:x proximity; scroll-padding:0 var(--gut); margin:0 calc(var(--gut) * -1); padding:22px var(--gut) 6px; -webkit-overflow-scrolling:touch;}
     .tile{scroll-snap-align:start;}
-    .tile,.tile .box{width:112px;} .tile .box{height:112px;} .tile .box.black{font-size:15px;}
-    .tile span.l{font-size:13px;}
+    .tile,.tile .box{width:104px;} .tile .box{height:104px;} .tile .box.black{font-size:15px;}
+    .tile span.l{font-size:13px; margin-top:8px;}
 
     section{padding:40px 0;}
+    .sec-title{margin-bottom:22px;}
     .edit{grid-template-columns:repeat(2,1fr); gap:14px 12px; padding-bottom:26px;}
-    .ed-card .cap{padding:10px 12px; left:6px; min-width:80%;} .ed-card h3{font-size:15px;}
+    .ed-card .cap{padding:10px 12px; left:6px; min-width:80%;}
+    .ed-card h3{font-size:15px;}
     .ed-card .cap p{display:none;}
+    .ed-card a{font-size:11.5px;}
 
-    .looks{justify-content:flex-start; scroll-snap-type:x proximity; padding:10px 4px 18px;}
+    .looks{justify-content:flex-start; scroll-snap-type:x proximity; margin:0 calc(var(--gut) * -1); padding:10px var(--gut) 18px; -webkit-overflow-scrolling:touch;}
     .look{width:140px; scroll-snap-align:center;} .look:nth-child(3){width:170px;}
-    .look:nth-child(1) img,.look:nth-child(5) img{height:170px;} .look:nth-child(2) img,.look:nth-child(4) img{height:220px;} .look:nth-child(3) img{height:280px;}
+    .look:nth-child(1) img,.look:nth-child(5) img{height:170px;}
+    .look:nth-child(2) img,.look:nth-child(4) img{height:220px;}
+    .look:nth-child(3) img{height:280px;}
 
-    .pills{flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; scrollbar-width:none; padding-bottom:4px;}
+    .pills{flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; scrollbar-width:none; margin:0 calc(var(--gut) * -1) 20px; padding:0 var(--gut) 4px;}
     .pills::-webkit-scrollbar{display:none;}
-    .pills button{flex:0 0 auto; padding:8px 20px;}
+    .pills button{flex:0 0 auto; padding:9px 20px;}
     .track{-webkit-overflow-scrolling:touch;}
-    .promo{flex-basis:170px; padding:16px;} .promo b{font-size:40px;}
-    .p-card{flex-basis:170px;}
+    .promo{flex-basis:150px; padding:16px;} .promo b{font-size:40px;}
+    .p-card{flex-basis:160px;}
     .arr{display:none;}
 
     .feature-banner{height:240px;}
@@ -247,13 +272,27 @@
     .cbox{padding:18px;}
     .cl{flex-direction:column; gap:2px;}
     .contact .btn{display:block; text-align:center;}
+    footer{padding:28px 0 90px;}
     footer .wrap{flex-direction:column; text-align:center;}
-    .chat{width:48px; height:48px; right:14px; bottom:14px;}
+    .chat{width:50px; height:50px; right:14px; bottom:calc(14px + env(safe-area-inset-bottom));}
+  }
+
+  /* ========== SMALL TABLETS (601-900px): use the extra width ========== */
+  @media (min-width:601px) and (max-width:900px){
+    .slide .txt{max-width:560px;}
+    .slide .btn{display:inline-block; width:auto; padding:14px 30px;}
+    .slide .btn + .btn,.slide .btn.ghost{margin:0 0 0 10px;}
+    .slide{min-height:440px;}
+    .brandrow{grid-template-columns:repeat(3,1fr);}
+    .cols4{grid-template-columns:repeat(2,1fr);}
+    .edit{max-width:560px; margin:0 auto;}
+    .tile,.tile .box{width:130px;} .tile .box{height:130px;}
+    .p-card{flex-basis:200px;}
   }
 
   /* ========== SMALL PHONES ========== */
   @media (max-width:480px){
-    .wrap{padding:0 14px;}
+    :root{--gut:14px;}
     .logo{font-size:22px;}
     .tile,.tile .box{width:96px;} .tile .box{height:96px;}
     .tile span.l{font-size:12px;}
@@ -263,6 +302,7 @@
     .sec-title{margin-bottom:22px;}
     .about p{font-size:14px;}
     .leader{padding:22px;}
+    .slide{min-height:460px;}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important;} .rv{opacity:1; transform:none;}}
 </style>
@@ -270,13 +310,14 @@
 <body>
 
 <div class="topbar"><div class="wrap">
-  <div class="links"><a href="#contact">Request a quote</a><a href="tel:9080738876">Call 9080738876</a><a href="mailto:krcreaation33@gmail.com">Email us</a><a href="#factory">Factory</a></div>
+  <div class="links"><a href="#contact">Request a quote</a><a class="tb-call" href="tel:9080738876">Call 9080738876</a><a href="mailto:krcreaation33@gmail.com">Email us</a><a href="#factory">Factory</a></div>
   <span class="pill">📍 Tirupur, Tamil Nadu</span>
 </div></div>
 
 <header><div class="nav">
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navmenu"><span></span><span></span><span></span></button>
   <a href="#top" class="logo">KR<b>Creaation</b></a>
-  <nav class="menu">
+  <nav class="menu" id="navmenu">
     <a href="#about">About</a><a href="#loxdon">Loxdon</a><a href="#factory">Factory</a><a href="#range">Products</a><a href="#contact">Contact</a>
   </nav>
   <div class="tools">
@@ -285,6 +326,7 @@
     <a href="mailto:krcreaation33@gmail.com" aria-label="Email"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
     <div class="badge-est">Est. 1999<br>Tirupur</div>
   </div>
+  <a class="mcall" href="tel:9080738876" aria-label="Call us"><svg class="ico" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></a>
 </div></header>
 
 <main id="top">
@@ -462,11 +504,27 @@ document.addEventListener('DOMContentLoaded',()=>{
   let i=0;
   const go=n=>{i=n; slides.forEach((s,k)=>s.classList.toggle('on',k===n)); dots.forEach((d,k)=>d.classList.toggle('on',k===n));};
   dots.forEach((d,k)=>d.addEventListener('click',()=>go(k)));
-  setInterval(()=>go((i+1)%slides.length),5500);
+  let timer=setInterval(()=>go((i+1)%slides.length),5500);
+  const bump=n=>{go(n); clearInterval(timer); timer=setInterval(()=>go((i+1)%slides.length),5500);};
+  // swipe left/right on the hero (touch)
+  const banner=document.querySelector('.banner'); let sx=null;
+  banner.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+  banner.addEventListener('touchend',e=>{
+    if(sx===null) return; const dx=e.changedTouches[0].clientX-sx; sx=null;
+    if(Math.abs(dx)>50) bump((i+(dx<0?1:-1)+slides.length)%slides.length);
+  },{passive:true});
 
   // reveal
   const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on');}),{threshold:.08});
   document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  // mobile menu
+  const hdr=document.querySelector('header'), burger=document.getElementById('burger');
+  const mobileNav=window.matchMedia('(max-width:1024px)');
+  const setMenu=o=>{hdr.classList.toggle('open',o); burger.setAttribute('aria-expanded',o); burger.setAttribute('aria-label',o?'Close menu':'Open menu');};
+  burger.addEventListener('click',()=>setMenu(!hdr.classList.contains('open')));
+  document.querySelectorAll('#navmenu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+  mobileNav.addEventListener('change',()=>setMenu(false));
 
   // filter + search
   const cards=[...document.querySelectorAll('.p-card')], track=document.getElementById('track');
@@ -483,7 +541,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   const setCat=c=>{cat=c; document.querySelectorAll('#pills button').forEach(b=>b.classList.toggle('on',b.dataset.f===c)); apply();};
   document.querySelectorAll('#pills button').forEach(b=>b.addEventListener('click',()=>setCat(b.dataset.f)));
   document.querySelectorAll('.tile[data-cat]').forEach(t=>t.addEventListener('click',()=>setCat(t.dataset.cat)));
-  let st; q.addEventListener('input',()=>{apply(); clearTimeout(st); if(q.value) st=setTimeout(()=>document.getElementById('just-in').scrollIntoView({behavior:'smooth'}),400);});
+  let st; q.addEventListener('input',()=>{apply(); clearTimeout(st); if(q.value && !mobileNav.matches) st=setTimeout(()=>document.getElementById('just-in').scrollIntoView({behavior:'smooth'}),400);});
+  // on phones: press Enter/Go to close the menu and jump to results
+  q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault(); q.blur(); setMenu(false); document.getElementById('just-in').scrollIntoView({behavior:'smooth'});}});
   document.getElementById('prev').onclick=()=>track.scrollBy({left:-480});
   document.getElementById('next').onclick=()=>track.scrollBy({left:480});
 });
